@@ -25,25 +25,19 @@ public class Hw7Project04and05 {
             FileInputStream fis = new FileInputStream(tar);
             ObjectInputStream ois = new ObjectInputStream(fis);
 
-            while (true) {
-                try {
-                    Object obj = ois.readObject();
-                    if (obj == null) break;
-                    if (obj instanceof Dog) {
-                        ((Dog) obj).speak();
-                    } else if (obj instanceof Cat) {
-                        ((Cat) obj).speak();
-                    }
-                } catch (IOException e) {
-                    break;
-                } catch (ClassNotFoundException e) {
-                    e.printStackTrace();
-                    break;
+            Object obj;
+            while ((obj = ois.readObject()) != null) {
+                if (obj instanceof Dog) {
+                    ((Dog) obj).speak();
+                } else if (obj instanceof Cat) {
+                    ((Cat) obj).speak();
                 }
             }
 
             ois.close();
             fis.close();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
